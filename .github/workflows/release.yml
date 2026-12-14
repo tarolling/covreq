@@ -1,0 +1,198 @@
+# Publishes a release when a version tag is pushed: crates to crates.io, cargo-covreq
+# binaries with provenance attestations to a GitHub release. Every step skips work
+# that is already done, so a failed run can be re-run. To release an existing tag
+# with this workflow (for example, one created before it existed), run it manually.
+
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release, such as v0.1.0
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check tag format
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::'$TAG' is not a version tag like v1.2.3"
+            exit 1
+          fi
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check tag matches crate versions
+        id: version
+        run: |
+          versions=$(cargo metadata --format-version 1 --no-deps --locked \
+            | jq -r '[.packages[] | select(.publish != []) | .version] | unique | join(" ")')
+          if [[ "v$versions" != "$TAG" ]]; then
+            echo "::error::tag $TAG does not match crate versions: $versions"
+            exit 1
+          fi
+          echo "version=$versions" >> "$GITHUB_OUTPUT"
+      - run: cargo test --workspace --locked
+
+  build:
+    name: build (${{ matrix.target }})
+    needs: prepare
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-latest, smoke: true }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, smoke: true }
+          - { target: x86_64-apple-darwin, os: macos-latest, smoke: false }
+          - { target: aarch64-apple-darwin, os: macos-latest, smoke: true }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, smoke: true }
+          - { target: aarch64-pc-windows-msvc, os: windows-11-arm, smoke: true }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      CARGO_PROFILE_RELEASE_LTO: "true"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
+      CARGO_PROFILE_RELEASE_STRIP: "true"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build
+        run: |
+          # Link the C runtime statically so Windows users need no VC++ redistributable.
+          if [[ "$TARGET" == *-windows-msvc ]]; then
+            export RUSTFLAGS="-C target-feature=+crt-static"
+          fi
+          cargo build --release --locked -p cargo-covreq --target "$TARGET"
+      - name: Smoke test
+        if: matrix.smoke
+        run: target/"$TARGET"/release/cargo-covreq covreq --version
+      # Layout follows cargo-binstall's defaults, so `cargo binstall cargo-covreq` finds it.
+      - name: Package
+        run: |
+          name="cargo-covreq-$TARGET-v$VERSION"
+          ext=""
+          [[ "$TARGET" == *-windows-* ]] && ext=".exe"
+          mkdir -p "staging/$name" out
+          cp "target/$TARGET/release/cargo-covreq$ext" README.md LICENSE-MIT LICENSE-APACHE "staging/$name/"
+          cd staging
+          if [[ "$TARGET" == *-windows-* ]]; then
+            7z a -tzip "../out/$name.zip" "$name" > /dev/null
+          else
+            tar -czf "../out/$name.tar.gz" "$name"
+          fi
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dist-${{ matrix.target }}
+          path: out/*
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Find unpublished crates
+        id: plan
+        run: |
+          packages=()
+          for crate in $(cargo metadata --format-version 1 --no-deps --locked \
+              | jq -r '.packages[] | select(.publish != []) | .name'); do
+            status=$(curl -sS -o /dev/null -w '%{http_code}' \
+              -A "covreq-release (https://github.com/${GITHUB_REPOSITORY})" \
+              "https://crates.io/api/v1/crates/$crate/$VERSION")
+            case "$status" in
+              200) echo "$crate $VERSION is already on crates.io, skipping" ;;
+              404) packages+=("$crate") ;;
+              *) echo "::error::crates.io returned HTTP $status for $crate"; exit 1 ;;
+            esac
+          done
+          echo "packages=${packages[*]}" >> "$GITHUB_OUTPUT"
+      - uses: rust-lang/crates-io-auth-action@v1.0.6
+        id: auth
+        if: steps.plan.outputs.packages != ''
+      - name: Publish
+        if: steps.plan.outputs.packages != ''
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          PACKAGES: ${{ steps.plan.outputs.packages }}
+        run: |
+          args=()
+          for p in $PACKAGES; do args+=(-p "$p"); done
+          cargo publish --locked "${args[@]}"
+
+  release:
+    needs: [prepare, build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum cargo-covreq-* | tee SHA256SUMS
+      - uses: actions/attest-build-provenance@v4.2.2
+        with:
+          subject-path: dist/cargo-covreq-*
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            flags=()
+            [[ "$VERSION" == *-* ]] && flags+=(--prerelease)
+            gh release create "$TAG" dist/* --verify-tag --title "covreq $VERSION" \
+              --generate-notes "${flags[@]}"
+          fi

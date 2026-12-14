@@ -83,6 +83,14 @@ mod tests {
 
 Then run `cargo covreq`.
 
+Each [GitHub release](https://github.com/tarolling/covreq/releases) also has prebuilt
+`cargo-covreq` binaries for Linux, macOS, and Windows (x64 and arm64), which
+`cargo binstall cargo-covreq` installs. Every archive has a build provenance attestation:
+
+```sh
+gh attestation verify cargo-covreq-x86_64-unknown-linux-musl-v0.1.0.tar.gz --repo tarolling/covreq
+```
+
 ## Annotating code
 
 `#[covreq::req(...)]` (or `#[req(...)]` after `use covreq::req;`) takes one or more ID string
@@ -280,6 +288,22 @@ covreq traces its own requirements (prefix `CR` in [requirements.toml](requireme
 cargo test --workspace
 cargo run -p cargo-covreq -- covreq check
 ```
+
+### Releasing
+
+1. Bump `version` in the root `Cargo.toml` and in the `version` of each internal path
+   dependency, then merge to `main`.
+2. Tag and push: `git tag -a v0.2.0 -m "covreq 0.2.0" && git push origin v0.2.0`.
+
+The [release workflow](.github/workflows/release.yml) checks that the tag matches the crate
+versions, runs the tests, builds `cargo-covreq` for six targets, publishes the crates with
+crates.io [Trusted Publishing](https://crates.io/docs/trusted-publishing), and creates a GitHub
+release with the binaries, `SHA256SUMS`, and attestations. Crates already on crates.io are
+skipped, so a failed run can be re-run. To release an existing tag, run the workflow manually.
+
+Workflow actions are pinned in [`actions.lock`](.github/workflows/actions.lock). After changing
+a `uses:` line, run `gh actions-lock` (`gh extension install github/gh-actions-lock`).
+Dependabot keeps the pins current, and CI fails when the lockfile is stale.
 
 ## License
 
