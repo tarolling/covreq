@@ -1,0 +1,52 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: "report(&a, &verbose(), Format::Dot)"
+---
+digraph covreq {
+    rankdir=LR;
+    node [shape=box, fontname="Helvetica", fontsize=10];
+    edge [color="#888888"];
+    subgraph "cluster_CFG" {
+        label="CFG: Configuration";
+        color="#cccccc";
+        "CFG-1" [label="CFG-1\nLoad configuration\ncovered 2/2", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-1.1" [label="CFG-1.1\nParse TOML files\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-1.2" [label="CFG-1.2\nMerge environment overrides\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-2" [label="CFG-2\nValidate configuration\npartial 1/2", fillcolor="#fff3cd", color="#d39e00", fontcolor="#856404", style="rounded,filled"];
+        "CFG-2.1" [label="CFG-2.1\nReject unknown keys\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-2.2" [label="CFG-2.2\nReport line numbers\nuntested · impl 1 · test 0", fillcolor="#f8d7da", color="#dc3545", fontcolor="#721c24", style="rounded,filled"];
+    }
+    subgraph "cluster_CLI" {
+        label="CLI: Command line";
+        color="#cccccc";
+        "CLI-1" [label="CLI-1\nPrint version\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CLI-2" [label="CLI-2\n(not declared)\nuncovered 0/1", fillcolor="#ffffff", color="#9c27b0", fontcolor="#6a1b9a", style="rounded,filled,dashed"];
+        "CLI-2.1" [label="CLI-2.1\nShell completions\nunimplemented · impl 0 · test 1", fillcolor="#f8d7da", color="#dc3545", fontcolor="#721c24", style="rounded,filled"];
+    }
+    "item 0" [shape=box, label="parse\nsrc/config.rs:4", fillcolor="#e7f1ff", color="#0d6efd", fontcolor="#084298", style="rounded,filled"];
+    "item 1" [shape=box, label="Loader::merge_env\nsrc/config.rs:12", fillcolor="#e7f1ff", color="#0d6efd", fontcolor="#084298", style="rounded,filled"];
+    "item 2" [shape=box, label="validate\nsrc/config.rs:16", fillcolor="#e7f1ff", color="#0d6efd", fontcolor="#084298", style="rounded,filled"];
+    "item 4" [shape=hexagon, label="parses\nsrc/config.rs:25", fillcolor="#f3e8ff", color="#6f42c1", fontcolor="#3d1f74", style="rounded,filled"];
+    "item 5" [shape=hexagon, label="merges\nsrc/config.rs:29", fillcolor="#f3e8ff", color="#6f42c1", fontcolor="#3d1f74", style="rounded,filled"];
+    "item 6" [shape=hexagon, label="rejects_unknown\nsrc/config.rs:33", fillcolor="#f3e8ff", color="#6f42c1", fontcolor="#3d1f74", style="rounded,filled"];
+    "item 8" [shape=box, label="version\nsrc/cli/mod.rs:2", fillcolor="#e7f1ff", color="#0d6efd", fontcolor="#084298", style="rounded,filled"];
+    "item 11" [shape=box, label="Config\nsrc/lib.rs:5", fillcolor="#e7f1ff", color="#0d6efd", fontcolor="#084298", style="rounded,filled"];
+    "item 12" [shape=hexagon, label="prints_version\ntests/version.rs:3", fillcolor="#f3e8ff", color="#6f42c1", fontcolor="#3d1f74", style="rounded,filled"];
+    "item 13" [shape=hexagon, label="completions_work\ntests/version.rs:7", fillcolor="#f3e8ff", color="#6f42c1", fontcolor="#3d1f74", style="rounded,filled"];
+    "CFG-1" -> "item 11" [style=dashed, arrowhead=none];
+    "CFG-1" -> "CFG-1.1";
+    "CFG-1.1" -> "item 0" [style=dashed, arrowhead=none];
+    "CFG-1.1" -> "item 4" [style=dashed, arrowhead=none];
+    "CFG-1" -> "CFG-1.2";
+    "CFG-1.2" -> "item 1" [style=dashed, arrowhead=none];
+    "CFG-1.2" -> "item 5" [style=dashed, arrowhead=none];
+    "CFG-2" -> "CFG-2.1";
+    "CFG-2.1" -> "item 2" [style=dashed, arrowhead=none];
+    "CFG-2.1" -> "item 6" [style=dashed, arrowhead=none];
+    "CFG-2" -> "CFG-2.2";
+    "CFG-2.2" -> "item 2" [style=dashed, arrowhead=none];
+    "CLI-1" -> "item 8" [style=dashed, arrowhead=none];
+    "CLI-1" -> "item 12" [style=dashed, arrowhead=none];
+    "CLI-2" -> "CLI-2.1";
+    "CLI-2.1" -> "item 13" [style=dashed, arrowhead=none];
+}

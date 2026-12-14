@@ -1,0 +1,27 @@
+[package]
+name = "covreq"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Link Rust code and tests to requirements with #[req] and find the gaps"
+readme = "../README.md"
+keywords = ["requirements", "traceability", "testing", "coverage", "compliance"]
+categories = ["development-tools::testing"]
+# The tests need workspace files (Cargo.lock) that are not packaged.
+exclude = ["/tests"]
+
+[dependencies]
+covreq-macros = { version = "0.1.0", path = "../covreq-macros" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+trybuild = "1.0.119"
+
+[features]
+default = ["validate"]
+validate = ["covreq-macros/validate"]

@@ -1,0 +1,38 @@
+[package]
+name = "cargo-covreq"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "cargo covreq: requirement trees, gap reports, and CI checks for Rust code and tests"
+readme = "../README.md"
+keywords = ["requirements", "traceability", "testing", "cargo-subcommand", "coverage"]
+categories = ["development-tools::cargo-plugins", "development-tools::testing", "command-line-utilities"]
+# The tests scan fixture crates, which cargo cannot package.
+exclude = ["/tests"]
+
+[dependencies]
+anstream = "1.0.1"
+anstyle = "1.0.15"
+anyhow = "1.0.105"
+cargo_metadata = "0.20.0"
+clap = { version = "4.6.10", features = ["derive"] }
+covreq = { version = "0.1.0", path = "../covreq" }
+covreq-core = { version = "0.1.0", path = "../covreq-core" }
+globset = "0.4.19"
+proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
+quote = "1.0.47"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+syn = { version = "3.0.10", features = ["full", "visit", "extra-traits"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+insta = "1.49.0"
+predicates = "3.1.4"
+tempfile = "3.27.0"

@@ -1,0 +1,35 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: "report(&a, &ViewOptions::default(), Format::Mermaid)"
+---
+flowchart LR
+    subgraph p_CFG["CFG: Configuration"]
+        r_CFG_1["<b>CFG-1</b><br/>Load configuration<br/><i>covered 2/2</i>"]
+        r_CFG_1_1["<b>CFG-1.1</b><br/>Parse TOML files<br/><i>impl 1 · test 1</i>"]
+        r_CFG_1_2["<b>CFG-1.2</b><br/>Merge environment overrides<br/><i>impl 1 · test 1</i>"]
+        r_CFG_2["<b>CFG-2</b><br/>Validate configuration<br/><i>partial 1/2</i>"]
+        r_CFG_2_1["<b>CFG-2.1</b><br/>Reject unknown keys<br/><i>impl 1 · test 1</i>"]
+        r_CFG_2_2["<b>CFG-2.2</b><br/>Report line numbers<br/><i>untested · impl 1 · test 0</i>"]
+    end
+    subgraph p_CLI["CLI: Command line"]
+        r_CLI_1["<b>CLI-1</b><br/>Print version<br/><i>impl 1 · test 1</i>"]
+        r_CLI_2["<b>CLI-2</b><br/>(not declared)<br/><i>uncovered 0/1</i>"]
+        r_CLI_2_1["<b>CLI-2.1</b><br/>Shell completions<br/><i>unimplemented · impl 0 · test 1</i>"]
+    end
+    r_CFG_1 --> r_CFG_1_1
+    r_CFG_1 --> r_CFG_1_2
+    r_CFG_2 --> r_CFG_2_1
+    r_CFG_2 --> r_CFG_2_2
+    r_CLI_2 --> r_CLI_2_1
+    classDef covered fill:#d4edda,stroke:#28a745,color:#155724
+    classDef partial fill:#fff3cd,stroke:#d39e00,color:#856404
+    classDef gap fill:#f8d7da,stroke:#dc3545,color:#721c24
+    classDef draft fill:#eeeeee,stroke:#999999,color:#666666
+    classDef retired fill:#eeeeee,stroke:#999999,color:#999999,stroke-dasharray:3 3
+    classDef undeclared fill:#ffffff,stroke:#9c27b0,color:#6a1b9a,stroke-dasharray:4 2
+    classDef impl fill:#e7f1ff,stroke:#0d6efd,color:#084298
+    classDef test fill:#f3e8ff,stroke:#6f42c1,color:#3d1f74
+    class r_CFG_1,r_CFG_1_1,r_CFG_1_2,r_CFG_2_1,r_CLI_1 covered
+    class r_CFG_2_2,r_CLI_2_1 gap
+    class r_CFG_2 partial
+    class r_CLI_2 undeclared

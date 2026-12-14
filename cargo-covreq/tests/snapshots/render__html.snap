@@ -1,0 +1,120 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirements traceability</title>
+<style>
+:root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --line:#d1d9e0; --code:#f6f8fa;
+  --covered:#1a7f37; --partial:#9a6700; --gap:#cf222e; --draft:#6e7781; --undeclared:#8250df; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --line:#3d444d; --code:#161b22;
+    --covered:#3fb950; --partial:#d29922; --gap:#f85149; --draft:#9198a1; --undeclared:#ab7df8; }
+}
+body { font: 14px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 2rem auto; max-width: 70rem; padding: 0 1rem; }
+h1 { margin-bottom: .25rem; }
+.headline { color: var(--muted); margin-top: 0; }
+code { font: 12px ui-monospace, monospace; background: var(--code); padding: .1rem .3rem; border-radius: 4px; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid var(--line); padding: .3rem .6rem; text-align: left; vertical-align: top; }
+ul.tree { list-style: none; padding-left: 1.25rem; margin: 0; border-left: 1px solid var(--line); }
+section > ul.tree { border-left: none; padding-left: 0; }
+summary { cursor: pointer; padding: .15rem 0; }
+.badge { display: inline-block; min-width: 12rem; font-size: 12px; font-weight: 600; }
+.covered { color: var(--covered); } .partial { color: var(--partial); } .gap { color: var(--gap); }
+.draft, .retired { color: var(--draft); } .undeclared { color: var(--undeclared); }
+.desc { color: var(--muted); margin: .1rem 0 .3rem 12.5rem; white-space: pre-wrap; }
+ul.items { list-style: none; margin: 0 0 .3rem 12.5rem; padding: 0; }
+.role { display: inline-block; width: 2.5rem; color: var(--muted); }
+.loc { color: var(--muted); font-size: 12px; }
+footer { color: var(--muted); margin-top: 2rem; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Requirements traceability</h1>
+<p class="headline">10 requirements · 4/6 leaves covered (66.7%) · 7 gaps</p>
+<table>
+<tr><th>Prefix</th><th>Title</th><th>Covered leaves</th></tr>
+<tr><td><a href="#prefix-CFG">CFG</a></td><td>Configuration</td><td>3/4 (75.0%)</td></tr>
+<tr><td><a href="#prefix-CLI">CLI</a></td><td>Command line</td><td>1/2 (50.0%)</td></tr>
+</table>
+<section id="prefix-CFG">
+<h2>CFG: Configuration</h2>
+<ul class="tree">
+<li><details open><summary><span class="badge covered">covered 2/2</span> <code>CFG-1</code> Load configuration</summary>
+<ul class="items">
+<li><span class="role">impl</span><code>basic::Config</code> <span class="loc">src/lib.rs:5</span></li>
+</ul>
+<ul class="tree">
+<li><details><summary><span class="badge covered">impl 1 · test 1</span> <code>CFG-1.1</code> Parse TOML files</summary>
+<div class="desc">Reads the file and reports syntax errors.</div>
+<ul class="items">
+<li><span class="role">impl</span><code>basic::config::parse</code> <span class="loc">src/config.rs:4</span></li>
+<li><span class="role">test</span><code>basic::config::tests::parses</code> <span class="loc">src/config.rs:25</span></li>
+</ul>
+</details></li>
+<li><details><summary><span class="badge covered">impl 1 · test 1</span> <code>CFG-1.2</code> Merge environment overrides</summary>
+<ul class="items">
+<li><span class="role">impl</span><code>basic::config::Loader::merge_env</code> <span class="loc">src/config.rs:12</span></li>
+<li><span class="role">test</span><code>basic::config::tests::merges</code> <span class="loc">src/config.rs:29</span></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details open><summary><span class="badge partial">partial 1/2</span> <code>CFG-2</code> Validate configuration</summary>
+<ul class="tree">
+<li><details><summary><span class="badge covered">impl 1 · test 1</span> <code>CFG-2.1</code> Reject unknown keys</summary>
+<ul class="items">
+<li><span class="role">impl</span><code>basic::config::validate</code> <span class="loc">src/config.rs:16</span></li>
+<li><span class="role">test</span><code>basic::config::tests::rejects_unknown</code> <span class="loc">src/config.rs:33</span></li>
+</ul>
+</details></li>
+<li><details><summary><span class="badge gap">untested · impl 1 · test 0</span> <code>CFG-2.2</code> Report line numbers</summary>
+<ul class="items">
+<li><span class="role">impl</span><code>basic::config::validate</code> <span class="loc">src/config.rs:16</span></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</section>
+<section id="prefix-CLI">
+<h2>CLI: Command line</h2>
+<ul class="tree">
+<li><details><summary><span class="badge covered">impl 1 · test 1</span> <code>CLI-1</code> Print version</summary>
+<ul class="items">
+<li><span class="role">impl</span><code>basic::cli::version</code> <span class="loc">src/cli/mod.rs:2</span></li>
+<li><span class="role">test</span><code>version::prints_version</code> <span class="loc">tests/version.rs:3</span></li>
+</ul>
+</details></li>
+<li><details open><summary><span class="badge undeclared">uncovered 0/1</span> <code>CLI-2</code> (not declared)</summary>
+<ul class="tree">
+<li><details><summary><span class="badge gap">unimplemented · impl 0 · test 1</span> <code>CLI-2.1</code> Shell completions</summary>
+<ul class="items">
+<li><span class="role">test</span><code>version::completions_work</code> <span class="loc">tests/version.rs:7</span></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</section>
+<section id="gaps">
+<h2>Gaps (7)</h2>
+<table>
+<tr><th>Kind</th><th>Subject</th><th>Location</th><th>Detail</th></tr>
+<tr><td class="gap">malformed-id</td><td><code>basic::cli::bad</code></td><td class="loc">src/cli/mod.rs:9</td><td>invalid requirement ID `cli-2`: prefix must be uppercase; IDs are case-sensitive (SPEC rule 5); did you mean `CLI-2`?</td></tr>
+<tr><td class="gap">unknown-id</td><td><code>CLI-9</code></td><td class="loc">src/cli/mod.rs:6</td><td>`CLI-9` is not declared in requirements.toml; did you mean `CLI-1`?</td></tr>
+<tr><td class="gap">missing-ancestor</td><td><code>CLI-2</code></td><td class="loc">requirements.toml:48</td><td>`CLI-2` is not declared but its descendant `CLI-2.1` is (SPEC rule 7)</td></tr>
+<tr><td class="gap">retired-reference</td><td><code>CFG-3</code></td><td class="loc">src/config.rs:18</td><td>`legacy` references retired requirement `CFG-3` (SPEC rule 12)</td></tr>
+<tr><td class="partial">unimplemented</td><td><code>CLI-2.1</code></td><td class="loc"></td><td>Shell completions</td></tr>
+<tr><td class="partial">untested</td><td><code>CFG-2.2</code></td><td class="loc"></td><td>Report line numbers</td></tr>
+<tr><td class="partial">unannotated-test</td><td><code>basic::config::tests::smoke</code></td><td class="loc">src/config.rs:36</td><td></td></tr>
+</table>
+</section>
+<footer>Generated by cargo-covreq [version] from <code>requirements.toml</code> (covreq ID Spec 1.0.0).</footer>
+</body>
+</html>

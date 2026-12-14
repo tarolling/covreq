@@ -1,0 +1,29 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: "terminal(&a, &ViewOptions::default())"
+---
+covreq: 10 requirements · 4/6 leaves covered (66.7%) · 7 gaps
+
+CFG  Configuration                              3/4 (75.0%)
+├── ✔ CFG-1  Load configuration                 covered 2/2
+│   ├── ✔ CFG-1.1  Parse TOML files             impl 1 · test 1
+│   └── ✔ CFG-1.2  Merge environment overrides  impl 1 · test 1
+└── ◐ CFG-2  Validate configuration             partial 1/2
+    ├── ✔ CFG-2.1  Reject unknown keys          impl 1 · test 1
+    └── ✘ CFG-2.2  Report line numbers          untested · impl 1 · test 0
+
+CLI  Command line                               1/2 (50.0%)
+├── ✔ CLI-1  Print version                      impl 1 · test 1
+└── ? CLI-2  (not declared)                     uncovered 0/1
+    └── ✘ CLI-2.1  Shell completions            unimplemented · impl 0 · test 1
+
+1 draft requirement hidden, use --show-drafts; 1 retired requirement hidden, use --show-retired
+
+Gaps (7)
+  malformed-id       basic::cli::bad              src/cli/mod.rs:9      invalid requirement ID `cli-2`: prefix must be uppercase; IDs are case-sensitive (SPEC rule 5); did you mean `CLI-2`?
+  unknown-id         CLI-9                        src/cli/mod.rs:6      `CLI-9` is not declared in requirements.toml; did you mean `CLI-1`?
+  missing-ancestor   CLI-2                        requirements.toml:48  `CLI-2` is not declared but its descendant `CLI-2.1` is (SPEC rule 7)
+  retired-reference  CFG-3                        src/config.rs:18      `legacy` references retired requirement `CFG-3` (SPEC rule 12)
+  unimplemented      CLI-2.1                                            Shell completions
+  untested           CFG-2.2                                            Report line numbers
+  unannotated-test   basic::config::tests::smoke  src/config.rs:36

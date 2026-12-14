@@ -1,0 +1,230 @@
+# Requirements for covreq itself. Run `cargo covreq` in this directory to see the tree.
+# IDs follow SPEC.md. Crates that `covreq` depends on (covreq-core, covreq-macros) use
+# `#[cfg_attr(any(), covreq::req(...))]`, which the scanner reads but the compiler ignores.
+
+[covreq]
+spec = "1.0.0"
+
+[covreq.prefixes]
+CR = "covreq"
+
+[[requirement]]
+id = "CR-1"
+title = "Requirement IDs"
+description = "IDs follow covreq ID Spec 1.0.0 (SPEC.md)."
+
+[[requirement]]
+id = "CR-1.1"
+title = "Parse IDs that match the grammar and reject all others"
+
+[[requirement]]
+id = "CR-1.2"
+title = "Explain invalid IDs with the rule and a fix"
+description = "Explain invalid IDs with the violated rule and a suggested fix."
+
+[[requirement]]
+id = "CR-1.3"
+title = "Order IDs by prefix, then numerically by segment"
+
+[[requirement]]
+id = "CR-1.4"
+title = "Derive parent and ancestors from the ID"
+
+[[requirement]]
+id = "CR-2"
+title = "Requirements file"
+
+[[requirement]]
+id = "CR-2.1"
+title = "Load requirements and settings strictly"
+description = "Load requirements and settings; reject unknown keys and invalid settings."
+
+[[requirement]]
+id = "CR-2.2"
+title = "Report structural issues in the file"
+description = "Report malformed, duplicate, missing-ancestor, and status-conflict issues."
+
+[[requirement]]
+id = "CR-2.3"
+title = "Cap each requirement's status at its ancestors' status"
+
+[[requirement]]
+id = "CR-2.4"
+title = "Suggest close IDs for typos"
+
+[[requirement]]
+id = "CR-2.5"
+title = "Locate the requirements file"
+description = "Locate the file through COVREQ_FILE or by searching parent directories."
+
+[[requirement]]
+id = "CR-3"
+title = "Attribute macro"
+
+[[requirement]]
+id = "CR-3.1"
+title = "Accept supported items unchanged"
+description = "Accept functions, methods, tests, structs, enums, traits, and impl blocks unchanged."
+
+[[requirement]]
+id = "CR-3.2"
+title = "Reject bad items and IDs at compile time"
+description = "Reject unsupported items and malformed or duplicate IDs at compile time."
+
+[[requirement]]
+id = "CR-3.3"
+title = "Reject undeclared and retired IDs"
+description = "With the validate feature, reject undeclared and retired IDs."
+
+[[requirement]]
+id = "CR-3.4"
+title = "Rebuild when the requirements file changes"
+description = "Recompile annotated crates when the requirements file changes."
+
+[[requirement]]
+id = "CR-3.5"
+title = "Skip validation for packaged sources"
+description = "Registry dependencies and `cargo install` builds do not ship the workspace's requirements file."
+
+[[requirement]]
+id = "CR-4"
+title = "Source scanner"
+
+[[requirement]]
+id = "CR-4.1"
+title = "Select targets from cargo metadata by kind and package"
+
+[[requirement]]
+id = "CR-4.2"
+title = "Follow the module tree"
+description = "Follow module files, mod.rs, #[path], and inline modules."
+
+[[requirement]]
+id = "CR-4.3"
+title = "Record annotated items with kind, path, file, and line"
+
+[[requirement]]
+id = "CR-4.4"
+title = "Classify tests by the configured test attributes"
+
+[[requirement]]
+id = "CR-4.5"
+title = "Recognize req, covreq::req, and cfg_attr-wrapped forms"
+
+[[requirement]]
+id = "CR-4.6"
+title = "Skip files that match exclude globs"
+
+[[requirement]]
+id = "CR-5"
+title = "Traceability analysis"
+
+[[requirement]]
+id = "CR-5.1"
+title = "Link items to requirements as implementations or tests"
+
+[[requirement]]
+id = "CR-5.2"
+title = "Compute coverage for leaves and parents"
+description = "SPEC rules 16 to 19."
+
+[[requirement]]
+id = "CR-5.3"
+title = "Report every gap kind"
+
+[[requirement]]
+id = "CR-5.4"
+title = "Exclude draft and retired requirements"
+description = "Exclude draft and retired requirements from coverage and gaps."
+
+[[requirement]]
+id = "CR-6"
+title = "Reports"
+
+[[requirement]]
+id = "CR-6.1"
+title = "Terminal tree and gap list"
+description = "Terminal tree with status icons, aligned columns, and a gap list."
+
+[[requirement]]
+id = "CR-6.2"
+title = "Filter views by gaps, root, prefix, depth, and status"
+
+[[requirement]]
+id = "CR-6.3"
+title = "Versioned JSON report"
+description = "Versioned JSON report with every requirement, item, and gap."
+
+[[requirement]]
+id = "CR-6.4"
+title = "Markdown report for pull requests and CI summaries"
+
+[[requirement]]
+id = "CR-6.5"
+title = "Mermaid flowchart"
+
+[[requirement]]
+id = "CR-6.6"
+title = "Graphviz DOT graph"
+
+[[requirement]]
+id = "CR-6.7"
+title = "Self-contained HTML report"
+
+[[requirement]]
+id = "CR-7"
+title = "Command line"
+
+[[requirement]]
+id = "CR-7.1"
+title = "Run as a cargo subcommand"
+description = "Run as `cargo covreq` or `cargo-covreq`, showing the tree by default."
+
+[[requirement]]
+id = "CR-7.2"
+title = "check gates CI on gaps and coverage"
+description = "check exits 1 on denied gaps or coverage below the minimum."
+
+[[requirement]]
+id = "CR-7.3"
+title = "validate checks only the requirements file"
+description = "validate checks the requirements file without scanning code."
+
+[[requirement]]
+id = "CR-7.4"
+title = "init writes a starter file"
+description = "init writes a valid starter file and never overwrites without --force."
+
+[[requirement]]
+id = "CR-7.5"
+title = "Exit 2 on usage and configuration errors"
+
+[[requirement]]
+id = "CR-7.6"
+title = "Control color with --color and NO_COLOR"
+
+[[requirement]]
+id = "CR-7.7"
+title = "report writes any format to stdout or a file"
+
+[[requirement]]
+id = "CR-8"
+title = "Agent skill"
+
+[[requirement]]
+id = "CR-8.1"
+title = "Ship a covreq-setup skill that follows the spec"
+description = "Ship a covreq-setup skill whose examples follow the ID spec."
+
+[[requirement]]
+id = "CR-8.2"
+title = "Install the skill per project or per user"
+description = "Install the skill for Copilot, Claude, or the agents convention, per project or user."
+
+[[requirement]]
+id = "CR-8.3"
+title = "Refuse to overwrite an installed skill without --force"
+
+[[requirement]]
+id = "CR-8.4"
+title = "Print skill files"

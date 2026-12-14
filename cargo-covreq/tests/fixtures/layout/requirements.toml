@@ -1,0 +1,19 @@
+[covreq]
+test_attributes = ["test", "rstest", "my::custom_test"]
+exclude = ["src/generated.rs"]
+
+[[requirement]]
+id = "LY-1"
+title = "Layout"
+
+[[requirement]]
+id = "LY-1.1"
+title = "Modules"
+
+[[requirement]]
+id = "LY-1.2"
+title = "Items"
+
+[[requirement]]
+id = "LY-2"
+title = "Targets"

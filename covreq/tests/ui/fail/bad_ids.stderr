@@ -1,0 +1,31 @@
+error: invalid requirement ID `sw-01`: prefix must be uppercase; IDs are case-sensitive (SPEC rule 5); did you mean `SW-1`?
+ --> tests/ui/fail/bad_ids.rs:3:7
+  |
+3 | #[req("sw-01")]
+  |       ^^^^^^^
+
+error: invalid requirement ID `UI-0`: segments must be 1 or greater (SPEC rule 4)
+ --> tests/ui/fail/bad_ids.rs:6:7
+  |
+6 | #[req("UI-0")]
+  |       ^^^^^^
+
+error: duplicate requirement ID `UI-1.1`
+ --> tests/ui/fail/bad_ids.rs:9:17
+  |
+9 | #[req("UI-1.1", "UI-1.1")]
+  |                 ^^^^^^^^
+
+error: expected requirement IDs as string literals, e.g. #[req("SW-1")]
+  --> tests/ui/fail/bad_ids.rs:12:7
+   |
+12 | #[req(UI-1)]
+   |       ^^
+
+error: expected at least one requirement ID, e.g. #[req("SW-1")]
+  --> tests/ui/fail/bad_ids.rs:15:1
+   |
+15 | #[req()]
+   | ^^^^^^^^
+   |
+   = note: this error originates in the attribute macro `req` (in Nightly builds, run with -Z macro-backtrace for more info)

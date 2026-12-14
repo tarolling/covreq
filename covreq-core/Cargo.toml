@@ -1,0 +1,20 @@
+[package]
+name = "covreq-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "ID grammar and requirements.toml model for covreq requirements traceability"
+readme = "README.md"
+keywords = ["requirements", "traceability", "covreq"]
+categories = ["development-tools::testing"]
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.21"
+toml = "1.2.3"
+
+[lints]
+workspace = true

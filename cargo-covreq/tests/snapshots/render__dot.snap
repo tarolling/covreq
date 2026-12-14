@@ -1,0 +1,31 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: "report(&a, &ViewOptions::default(), Format::Dot)"
+---
+digraph covreq {
+    rankdir=LR;
+    node [shape=box, fontname="Helvetica", fontsize=10];
+    edge [color="#888888"];
+    subgraph "cluster_CFG" {
+        label="CFG: Configuration";
+        color="#cccccc";
+        "CFG-1" [label="CFG-1\nLoad configuration\ncovered 2/2", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-1.1" [label="CFG-1.1\nParse TOML files\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-1.2" [label="CFG-1.2\nMerge environment overrides\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-2" [label="CFG-2\nValidate configuration\npartial 1/2", fillcolor="#fff3cd", color="#d39e00", fontcolor="#856404", style="rounded,filled"];
+        "CFG-2.1" [label="CFG-2.1\nReject unknown keys\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CFG-2.2" [label="CFG-2.2\nReport line numbers\nuntested · impl 1 · test 0", fillcolor="#f8d7da", color="#dc3545", fontcolor="#721c24", style="rounded,filled"];
+    }
+    subgraph "cluster_CLI" {
+        label="CLI: Command line";
+        color="#cccccc";
+        "CLI-1" [label="CLI-1\nPrint version\nimpl 1 · test 1", fillcolor="#d4edda", color="#28a745", fontcolor="#155724", style="rounded,filled"];
+        "CLI-2" [label="CLI-2\n(not declared)\nuncovered 0/1", fillcolor="#ffffff", color="#9c27b0", fontcolor="#6a1b9a", style="rounded,filled,dashed"];
+        "CLI-2.1" [label="CLI-2.1\nShell completions\nunimplemented · impl 0 · test 1", fillcolor="#f8d7da", color="#dc3545", fontcolor="#721c24", style="rounded,filled"];
+    }
+    "CFG-1" -> "CFG-1.1";
+    "CFG-1" -> "CFG-1.2";
+    "CFG-2" -> "CFG-2.1";
+    "CFG-2" -> "CFG-2.2";
+    "CLI-2" -> "CLI-2.1";
+}

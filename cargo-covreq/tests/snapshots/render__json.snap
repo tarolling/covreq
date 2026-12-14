@@ -1,0 +1,554 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: json
+---
+{
+  "schema_version": 1,
+  "spec_version": "1.0.0",
+  "tool_version": "[version]",
+  "requirements_file": "requirements.toml",
+  "summary": {
+    "requirements": 10,
+    "active": 8,
+    "draft": 1,
+    "retired": 1,
+    "leaves_total": 6,
+    "leaves_covered": 4,
+    "coverage_percent": 66.66666666666667,
+    "impl_items": 8,
+    "test_items": 5,
+    "gaps": 7,
+    "gaps_by_kind": {
+      "malformed-id": 1,
+      "unknown-id": 1,
+      "missing-ancestor": 1,
+      "retired-reference": 1,
+      "unimplemented": 1,
+      "untested": 1,
+      "unannotated-test": 1
+    }
+  },
+  "prefixes": [
+    {
+      "prefix": "CFG",
+      "title": "Configuration",
+      "roots": [
+        "CFG-1",
+        "CFG-2",
+        "CFG-3"
+      ],
+      "leaves_total": 4,
+      "leaves_covered": 3
+    },
+    {
+      "prefix": "CLI",
+      "title": "Command line",
+      "roots": [
+        "CLI-1",
+        "CLI-2"
+      ],
+      "leaves_total": 2,
+      "leaves_covered": 1
+    }
+  ],
+  "requirements": [
+    {
+      "id": "CFG-1",
+      "title": "Load configuration",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 9,
+      "parent": null,
+      "children": [
+        "CFG-1.1",
+        "CFG-1.2",
+        "CFG-1.3"
+      ],
+      "impls": [
+        11
+      ],
+      "tests": [],
+      "coverage": "covered",
+      "leaf": false,
+      "leaves_total": 2,
+      "leaves_covered": 2
+    },
+    {
+      "id": "CFG-1.1",
+      "title": "Parse TOML files",
+      "description": "Reads the file and reports syntax errors.",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 13,
+      "parent": "CFG-1",
+      "children": [],
+      "impls": [
+        0
+      ],
+      "tests": [
+        4
+      ],
+      "coverage": "covered",
+      "leaf": true,
+      "leaves_total": 1,
+      "leaves_covered": 1
+    },
+    {
+      "id": "CFG-1.2",
+      "title": "Merge environment overrides",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 18,
+      "parent": "CFG-1",
+      "children": [],
+      "impls": [
+        1
+      ],
+      "tests": [
+        5
+      ],
+      "coverage": "covered",
+      "leaf": true,
+      "leaves_total": 1,
+      "leaves_covered": 1
+    },
+    {
+      "id": "CFG-1.3",
+      "title": "Watch for changes",
+      "status": "draft",
+      "effective_status": "draft",
+      "declared": true,
+      "line": 22,
+      "parent": "CFG-1",
+      "children": [],
+      "impls": [],
+      "tests": [],
+      "coverage": "excluded",
+      "leaf": true,
+      "leaves_total": 0,
+      "leaves_covered": 0
+    },
+    {
+      "id": "CFG-2",
+      "title": "Validate configuration",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 27,
+      "parent": null,
+      "children": [
+        "CFG-2.1",
+        "CFG-2.2"
+      ],
+      "impls": [],
+      "tests": [],
+      "coverage": "partial",
+      "leaf": false,
+      "leaves_total": 2,
+      "leaves_covered": 1
+    },
+    {
+      "id": "CFG-2.1",
+      "title": "Reject unknown keys",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 31,
+      "parent": "CFG-2",
+      "children": [],
+      "impls": [
+        2
+      ],
+      "tests": [
+        6
+      ],
+      "coverage": "covered",
+      "leaf": true,
+      "leaves_total": 1,
+      "leaves_covered": 1
+    },
+    {
+      "id": "CFG-2.2",
+      "title": "Report line numbers",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 35,
+      "parent": "CFG-2",
+      "children": [],
+      "impls": [
+        2
+      ],
+      "tests": [],
+      "coverage": "untested",
+      "leaf": true,
+      "leaves_total": 1,
+      "leaves_covered": 0
+    },
+    {
+      "id": "CFG-3",
+      "title": "Legacy INI support",
+      "status": "retired",
+      "effective_status": "retired",
+      "declared": true,
+      "line": 39,
+      "parent": null,
+      "children": [],
+      "impls": [
+        3
+      ],
+      "tests": [],
+      "coverage": "excluded",
+      "leaf": true,
+      "leaves_total": 0,
+      "leaves_covered": 0
+    },
+    {
+      "id": "CLI-1",
+      "title": "Print version",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 44,
+      "parent": null,
+      "children": [],
+      "impls": [
+        8
+      ],
+      "tests": [
+        12
+      ],
+      "coverage": "covered",
+      "leaf": true,
+      "leaves_total": 1,
+      "leaves_covered": 1
+    },
+    {
+      "id": "CLI-2",
+      "title": "(not declared)",
+      "status": "active",
+      "effective_status": "active",
+      "declared": false,
+      "parent": null,
+      "children": [
+        "CLI-2.1"
+      ],
+      "impls": [],
+      "tests": [],
+      "coverage": "uncovered",
+      "leaf": false,
+      "leaves_total": 1,
+      "leaves_covered": 0
+    },
+    {
+      "id": "CLI-2.1",
+      "title": "Shell completions",
+      "status": "active",
+      "effective_status": "active",
+      "declared": true,
+      "line": 48,
+      "parent": "CLI-2",
+      "children": [],
+      "impls": [],
+      "tests": [
+        13
+      ],
+      "coverage": "unimplemented",
+      "leaf": true,
+      "leaves_total": 1,
+      "leaves_covered": 0
+    }
+  ],
+  "items": [
+    {
+      "index": 0,
+      "kind": "fn",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::parse",
+      "name": "parse",
+      "file": "src/config.rs",
+      "line": 4,
+      "refs": [
+        {
+          "id": "CFG-1.1",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "method",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::Loader::merge_env",
+      "name": "Loader::merge_env",
+      "file": "src/config.rs",
+      "line": 12,
+      "refs": [
+        {
+          "id": "CFG-1.2",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "fn",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::validate",
+      "name": "validate",
+      "file": "src/config.rs",
+      "line": 16,
+      "refs": [
+        {
+          "id": "CFG-2.1",
+          "line": 15
+        },
+        {
+          "id": "CFG-2.2",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "fn",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::legacy",
+      "name": "legacy",
+      "file": "src/config.rs",
+      "line": 19,
+      "refs": [
+        {
+          "id": "CFG-3",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "fn",
+      "role": "test",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::tests::parses",
+      "name": "parses",
+      "file": "src/config.rs",
+      "line": 25,
+      "refs": [
+        {
+          "id": "CFG-1.1",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "kind": "fn",
+      "role": "test",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::tests::merges",
+      "name": "merges",
+      "file": "src/config.rs",
+      "line": 29,
+      "refs": [
+        {
+          "id": "CFG-1.2",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "kind": "fn",
+      "role": "test",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::tests::rejects_unknown",
+      "name": "rejects_unknown",
+      "file": "src/config.rs",
+      "line": 33,
+      "refs": [
+        {
+          "id": "CFG-2.1",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "kind": "fn",
+      "role": "test",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::config::tests::smoke",
+      "name": "smoke",
+      "file": "src/config.rs",
+      "line": 36,
+      "refs": []
+    },
+    {
+      "index": 8,
+      "kind": "fn",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::cli::version",
+      "name": "version",
+      "file": "src/cli/mod.rs",
+      "line": 2,
+      "refs": [
+        {
+          "id": "CLI-1",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "kind": "fn",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::cli::completions",
+      "name": "completions",
+      "file": "src/cli/mod.rs",
+      "line": 7,
+      "refs": [
+        {
+          "id": "CLI-9",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "kind": "fn",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::cli::bad",
+      "name": "bad",
+      "file": "src/cli/mod.rs",
+      "line": 10,
+      "refs": [
+        {
+          "id": "cli-2",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "kind": "struct",
+      "role": "impl",
+      "crate": "basic",
+      "target": "lib",
+      "path": "basic::Config",
+      "name": "Config",
+      "file": "src/lib.rs",
+      "line": 5,
+      "refs": [
+        {
+          "id": "CFG-1",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "kind": "fn",
+      "role": "test",
+      "crate": "version",
+      "target": "test",
+      "path": "version::prints_version",
+      "name": "prints_version",
+      "file": "tests/version.rs",
+      "line": 3,
+      "refs": [
+        {
+          "id": "CLI-1",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "kind": "fn",
+      "role": "test",
+      "crate": "version",
+      "target": "test",
+      "path": "version::completions_work",
+      "name": "completions_work",
+      "file": "tests/version.rs",
+      "line": 7,
+      "refs": [
+        {
+          "id": "CLI-2.1",
+          "line": 6
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "malformed-id",
+      "item": 10,
+      "file": "src/cli/mod.rs",
+      "line": 9,
+      "message": "invalid requirement ID `cli-2`: prefix must be uppercase; IDs are case-sensitive (SPEC rule 5); did you mean `CLI-2`?"
+    },
+    {
+      "kind": "unknown-id",
+      "requirement": "CLI-9",
+      "item": 9,
+      "file": "src/cli/mod.rs",
+      "line": 6,
+      "message": "`CLI-9` is not declared in requirements.toml; did you mean `CLI-1`?"
+    },
+    {
+      "kind": "missing-ancestor",
+      "requirement": "CLI-2",
+      "file": "requirements.toml",
+      "line": 48,
+      "message": "`CLI-2` is not declared but its descendant `CLI-2.1` is (SPEC rule 7)"
+    },
+    {
+      "kind": "retired-reference",
+      "requirement": "CFG-3",
+      "item": 3,
+      "file": "src/config.rs",
+      "line": 18,
+      "message": "`legacy` references retired requirement `CFG-3` (SPEC rule 12)"
+    },
+    {
+      "kind": "unimplemented",
+      "requirement": "CLI-2.1",
+      "message": "no implementation references `CLI-2.1` (Shell completions)"
+    },
+    {
+      "kind": "untested",
+      "requirement": "CFG-2.2",
+      "message": "no test references `CFG-2.2` (Report line numbers)"
+    },
+    {
+      "kind": "unannotated-test",
+      "item": 7,
+      "file": "src/config.rs",
+      "line": 36,
+      "message": "test `basic::config::tests::smoke` references no requirement"
+    }
+  ],
+  "warnings": []
+}

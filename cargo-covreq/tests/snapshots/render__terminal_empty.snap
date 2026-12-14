@@ -1,0 +1,7 @@
+---
+source: cargo-covreq/tests/render.rs
+expression: "terminal(&a, &opts)"
+---
+covreq: 10 requirements · 4/6 leaves covered (66.7%) · 7 gaps
+
+no requirements to show

@@ -1,0 +1,17 @@
+[[requirement]]
+id = "UI-1"
+title = "Root"
+
+[[requirement]]
+id = "UI-1.1"
+title = "Child"
+
+[[requirement]]
+id = "UI-1.2"
+title = "Draft child"
+status = "draft"
+
+[[requirement]]
+id = "UI-2"
+title = "Old"
+status = "retired"
