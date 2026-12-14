@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'dtolnay/rust-toolchain@1.88'
+        - 'dtolnay/rust-toolchain@1.120'
         - 'dtolnay/rust-toolchain@stable'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/release.yml':
@@ -46,9 +46,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'dtolnay/rust-toolchain@1.88':
-        ref: '1.88'
-        commit: 'sha1-b0370f15e7a32973a9170f1a645263f87c5f1d19'
+    'dtolnay/rust-toolchain@1.120':
+        ref: '1.120'
+        commit: 'sha1-5b3b10d2ad529f79b70ddb35a2a3bb3bd2d52967'
         owner_id: 1940490
         repo_id: 260749683
     'dtolnay/rust-toolchain@stable':
